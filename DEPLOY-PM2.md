@@ -29,6 +29,17 @@ VITE_GOOGLE_MAPS_KEY=...   # browser key restricted to your domain
 
 Also fill the `VITE_FIREBASE_*` values if you use Google/Facebook sign-in or push notifications.
 
+To share accounts, tokens and trips with SmartTravel (see `../TRAVELER-CORE.md`), also set:
+
+```
+VITE_TRAVELER_CORE_URL=https://core.your-domain.com/api   # TravelerCore, WITH /api; empty = no SSO
+# VITE_TRAVELER_CORE_AUTO_SIGN_IN=true                     # optional: sign in without the "Continue as …" card
+```
+
+With it, the login and register pages show "Continue as …" when the traveler is signed in on SmartTravel, signing
+out also signs out of SmartTravel, and the app shows the shared token balance (top bar, sidebar, `/tokens` token
+deals page) and the "From SmartTravel" trips on My trips.
+
 ## 3. Build and start
 
 ```bash
@@ -74,7 +85,12 @@ In the backend `.env`, allow the new site and use its URL in links:
 ```
 CORS_ORIGIN=https://your-domain.com
 APP_URL=https://your-domain.com
+APP_BASE_URL=https://your-domain.com     # token purchases return to <APP_BASE_URL>/tokens
 ```
+
+For TravelerCore, add this site to Core's `TRAVELER_CORE_WEB_ORIGINS`, and put Core and this site on the same parent
+domain (e.g. `core.your-domain.com` and `your-domain.com`, with `TRAVELER_CORE_COOKIE_DOMAIN=.your-domain.com`) so the
+shared sign-in cookie works in every browser.
 
 ## Updating
 

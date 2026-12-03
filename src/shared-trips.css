@@ -1,0 +1,15 @@
+/* "From SmartTravel" trips on My trips (shared through TravelerCore) */
+.shared-trips { margin:0 0 28px; }
+.shared-trips-head h2 { font-size:20px; margin:4px 0 4px; }
+.shared-trips-head p:last-child { color:#71849a; font-size:13px; margin:0 0 14px; max-width:620px; }
+.shared-trips-grid { display:grid; gap:16px; grid-template-columns:repeat(3,minmax(0,1fr)); }
+@media (max-width: 900px) { .shared-trips-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width: 600px) { .shared-trips-grid { grid-template-columns:1fr; } }
+.shared-trip { background:#fff; border:1px dashed #b9dfe4; border-radius:12px; display:flex; flex-direction:column; overflow:hidden; }
+.shared-trip-cover { background-position:center; background-size:cover; height:110px; }
+.shared-trip-cover.empty { align-items:center; background:#e9fbfb; color:#0cb8c0; display:flex; justify-content:center; }
+.shared-trip-body { display:flex; flex-direction:column; gap:5px; padding:12px 14px 14px; }
+.shared-trip-badge { align-self:flex-start; background:#eef0ff; border-radius:99px; color:#4b4ccc; font-size:10px; font-weight:800; padding:3px 8px; }
+.shared-trip-body h3 { color:#123a60; font-size:16px; margin:2px 0; }
+.shared-trip-body small { align-items:center; color:#71849a; display:flex; font-size:12px; gap:5px; }
+.shared-trip-body button { align-items:center; align-self:flex-start; display:inline-flex; gap:5px; margin-top:8px; }

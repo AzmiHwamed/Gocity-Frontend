@@ -37,10 +37,21 @@ export function SocialAuthButtons({ setUser, acceptTerms }: { setUser: (user: Us
       const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
       const provider = providerName === 'google' ? new GoogleAuthProvider() : new FacebookAuthProvider();
       const credential = await signInWithPopup(getAuth(app), provider);
-      const session = await api.oauthLogin(providerName, await credential.user.getIdToken(), acceptTerms);
+      const idToken = await credential.user.getIdToken();
+      let session;
+      try {
+        session = await api.oauthLogin(providerName, idToken, acceptTerms);
+      } catch (first: any) {
+        // An account with this email exists but isn't connected to this Facebook account yet:
+        // its Go City password proves ownership once, then Facebook sign-in works directly.
+        if (providerName !== 'facebook' || first?.response?.status !== 409) throw first;
+        const password = window.prompt(first?.response?.data?.response_error || 'Enter your Go City password to connect Facebook.');
+        if (!password) throw first;
+        session = await api.oauthLogin(providerName, idToken, acceptTerms, password);
+      }
       saveSession(session); setUser(session.user); navigate('/trips');
     } catch (reason: any) {
-      setError(reason?.message || `Could not sign in with ${providerName}.`);
+      setError(reason?.response?.data?.response_error || reason?.message || `Could not sign in with ${providerName}.`);
     } finally { setBusy(null); }
   };
 

@@ -1,0 +1,67 @@
+.payment-backdrop{position:fixed;inset:0;background:rgba(9,24,37,.58);z-index:70;display:grid;place-items:center;padding:16px}
+.payment-dialog{position:relative;width:min(440px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:20px;padding:28px;box-shadow:0 25px 70px #071a2e66;box-sizing:border-box}
+.payment-dialog h2{margin:6px 0 16px;color:#173653;font-size:1.25rem;padding-inline-end:28px}
+.payment-close{position:absolute;top:14px;inset-inline-end:14px;border:0;background:#f1f6f8;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;cursor:pointer;color:#35556b}
+.payment-options{display:grid;gap:10px}
+.payment-options label{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:14px;border:1px solid #d7e3ea;border-radius:12px;cursor:pointer}
+.payment-options label.selected{border-color:#08aab2;background:#f0fbfb}
+.payment-options span{display:grid;gap:2px}.payment-options small{color:#60798e}.payment-options strong{color:#173653}
+
+.payment-summary{display:flex;justify-content:space-between;align-items:baseline;padding:12px 14px;border-radius:12px;background:#f3f7f9;color:#35556b;margin-bottom:8px}
+.payment-summary strong{font-size:1.2rem;color:#173653}
+.payment-note{font-size:12px;margin:0 0 10px}
+.payment-loading{text-align:center;padding:24px 0}
+.payment-pay{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:14px}
+.payment-secure{display:flex;align-items:center;gap:6px;justify-content:center;margin:12px 0 0;font-size:11px;color:#60798e;text-align:center}
+.payment-return{min-height:100vh;display:grid;place-items:center;padding:16px;background:#f3f7f9;box-sizing:border-box}
+.payment-return-card{width:min(460px,100%);background:#fff;border-radius:20px;padding:36px 28px;text-align:center;box-shadow:0 12px 40px #071a2e1f;box-sizing:border-box}
+.payment-return-card h1{margin:12px 0 8px;font-size:1.4rem;color:#173653}
+.payment-return-card p{line-height:1.5;color:#35556b}.payment-return-card .muted{color:#60798e}
+.payment-return-card .receipt{font-size:12px;word-break:break-all}
+.payment-return-card svg.paid{color:#13865e}.payment-return-card svg.failed{color:#b03a4e}.payment-return-card svg.pending{color:#08aab2}
+.payment-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.payment-actions a,.payment-actions button{display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+@media(max-width:520px){.payment-dialog{padding:22px 16px}}
+
+/* Accommodation step in the join dialog */
+.payment-step{display:flex;align-items:center;gap:6px;margin:4px 0 10px;font-size:13px;font-weight:800;color:#315773;text-transform:uppercase;letter-spacing:.03em}
+.room-options{margin-bottom:16px}
+.payment-options label.disabled{opacity:.55;cursor:not-allowed}
+.payment-breakdown{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:13px;color:#60798e;padding:0 4px 10px}
+.payment-summary strong.muted{font-size:1rem;color:#849aa9}
+
+/* Organizer bookings overview */
+.bookings-dialog{position:relative;width:min(1040px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:20px;padding:24px;box-shadow:0 25px 70px #071a2e66;box-sizing:border-box}
+.bookings-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:14px}.bookings-head h2{margin:4px 0 0;color:#173653;font-size:1.2rem}
+.bookings-head-actions{display:flex;gap:6px}
+.bookings-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.bookings-summary div{background:#f3f7f9;border-radius:12px;padding:10px 12px;display:grid;gap:2px}.bookings-summary small{color:#60798e;font-size:11px}.bookings-summary b{color:#173653;font-size:1.05rem}
+.bookings-summary div.alert{background:#fff4e5}.bookings-summary div.alert b{color:#a15c00}
+.bookings-note{display:flex;gap:8px;align-items:flex-start;background:#fff8ec;color:#7a4b00;border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.45;margin:0 0 12px}.bookings-note svg{flex:none;margin-top:2px}
+.bookings-filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.bookings-filters button{border:1px solid #d7e3ea;background:#fff;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;color:#35556b;cursor:pointer}.bookings-filters button.active{background:#173653;border-color:#173653;color:#fff}
+.bookings-table-wrap{overflow-x:auto;border:1px solid #edf3f4;border-radius:12px}
+.bookings-table{width:100%;border-collapse:collapse;font-size:13px;min-width:760px}
+.bookings-table th{text-align:start;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#60798e;background:#f8fbfc;padding:9px 10px;border-bottom:1px solid #edf3f4;white-space:nowrap}
+.bookings-table td{padding:10px;border-bottom:1px solid #f1f5f7;vertical-align:top;color:#173653}.bookings-table tr:last-child td{border-bottom:0}
+.bookings-table td small{display:block;font-size:11px;color:#849aa9;margin-top:2px}.bookings-table td small.receipt{word-break:break-all;max-width:150px}
+.bookings-table .num{text-align:end;white-space:nowrap}
+.bookings-table tr.inactive td{color:#60798e}.bookings-table tr.needs-refund td{background:#fffaf2}
+.pay-chip,.state-chip{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:800;white-space:nowrap}
+.pay-chip.paid{background:#e4f6ee;color:#13865e}.pay-chip.partial{background:#e6f4fb;color:#1b6c96}.pay-chip.pending{background:#f1f3f5;color:#5c6f7e}.pay-chip.free{background:#f1f3f5;color:#5c6f7e}.pay-chip.refunded{background:#f3eefc;color:#6747a8}
+.state-chip.joined{background:#e4f6ee;color:#13865e}.state-chip.left{background:#f1f3f5;color:#5c6f7e}.state-chip.refund{background:#ffe9cc;color:#9a5200}.state-chip.pending{background:#e6f4fb;color:#1b6c96}
+.bookings-empty{padding:18px 4px}
+@media(max-width:720px){.bookings-dialog{padding:18px 14px}.bookings-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.payment-step small{margin-inline-start:auto;font-size:11px;font-weight:600;color:#849aa9;text-transform:none;letter-spacing:0}
+.payment-group+.payment-group{margin-top:2px}
+.bookings-table .pick{display:block}.bookings-table .pick+.pick{margin-top:4px}.bookings-table .pick small{display:block;margin:0}
+
+/* Leave confirmation with the refund policy */
+.leave-dialog h2{font-size:1.1rem;line-height:1.35}
+.refund-policy{background:#fff8ec;border-radius:12px;padding:12px 14px;margin:12px 0}
+.refund-policy h3{display:flex;align-items:center;gap:6px;margin:0 0 6px;font-size:13px;color:#7a4b00}
+.refund-policy p{margin:0;white-space:pre-line;line-height:1.5;color:#35556b;font-size:14px}
+.refund-policy small{display:block;margin-top:8px;color:#8a6a3a;font-size:12px}
+.refund-none{font-size:13px}
+.leave-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:16px}
+.leave-actions button{display:inline-flex;align-items:center;gap:6px}
+.leave-actions .danger-button{background:#b03a4e;border-color:#b03a4e}

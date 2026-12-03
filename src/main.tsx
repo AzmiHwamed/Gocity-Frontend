@@ -6,4 +6,6 @@ import './favorites-hidden.css';
 import App from './App';
 import { ErrorBoundary } from './ErrorBoundary';
 import { ToastHost } from './ToastHost';
+import { initI18n } from './i18n';
+initI18n();
 createRoot(document.getElementById('root')!).render(<StrictMode><ErrorBoundary><BrowserRouter><App /><ToastHost /></BrowserRouter></ErrorBoundary></StrictMode>);

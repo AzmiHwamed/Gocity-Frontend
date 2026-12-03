@@ -5,11 +5,11 @@
 .booking-carousel{position:relative;height:240px;border-radius:12px;overflow:hidden;margin:14px 0 18px;background:#e6f6f7}
 .booking-carousel img{width:100%;height:100%;object-fit:cover;display:block}
 .carousel-nav{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:#ffffffe6;color:#173a55;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 10px #0d657030}
-.carousel-nav.prev{left:10px}.carousel-nav.next{right:10px}
-.carousel-dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px}
+.carousel-nav.prev{inset-inline-start:10px}.carousel-nav.next{inset-inline-end:10px}
+.carousel-dots{position:absolute;inset-inline-start:0;inset-inline-end:0;bottom:10px;display:flex;justify-content:center;gap:6px}
 .carousel-dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#ffffff99;cursor:pointer}
 .carousel-dots button.active{background:#fff;width:18px;border-radius:999px}
-.photo-credit{position:absolute;right:8px;bottom:8px;background:#0f1b26a6;color:#fff;font-size:10px;padding:3px 7px;border-radius:6px}
+.photo-credit{position:absolute;inset-inline-end:8px;bottom:8px;background:#0f1b26a6;color:#fff;font-size:10px;padding:3px 7px;border-radius:6px}
 .photo-credit a{color:#fff;text-decoration:underline}
 .flight-form{display:grid;grid-template-columns:1.3fr 1.3fr .9fr .9fr .6fr auto;gap:10px;align-items:end}
 .flight-form label{display:grid;gap:5px;font-size:11px;font-weight:700;color:#557088}
@@ -18,12 +18,12 @@
 .airport-picker{position:relative}
 .airport-input{display:flex;align-items:center;gap:6px;border:1px solid #d9e9ec;border-radius:8px;background:#fff;padding:0 8px;color:#7690a1}
 .airport-input input{border:0!important;padding:9px 0!important;flex:1;outline:0}
-.airport-results{position:absolute;z-index:20;top:calc(100% + 4px);left:0;right:0;min-width:280px;max-height:300px;overflow:auto;background:#fff;border:1px solid #d9e9ec;border-radius:10px;box-shadow:0 12px 28px #0d657024;padding:4px;display:grid}
-.airport-results button{display:flex;gap:8px;align-items:flex-start;text-align:left;border:0;background:transparent;border-radius:7px;padding:8px;color:#0cb8c0;cursor:pointer}
+.airport-results{position:absolute;z-index:20;top:calc(100% + 4px);inset-inline-start:0;inset-inline-end:0;min-width:280px;max-height:300px;overflow:auto;background:#fff;border:1px solid #d9e9ec;border-radius:10px;box-shadow:0 12px 28px #0d657024;padding:4px;display:grid}
+.airport-results button{display:flex;gap:8px;align-items:flex-start;text-align:start;border:0;background:transparent;border-radius:7px;padding:8px;color:#0cb8c0;cursor:pointer}
 .airport-results button:hover{background:#f0fafa}
 .airport-results span{display:grid;gap:2px}
 .airport-results strong{font-size:12px;color:#173a55}
-.airport-results em{font-style:normal;color:#087f88;font-weight:800;margin-left:4px}
+.airport-results em{font-style:normal;color:#087f88;font-weight:800;margin-inline-start:4px}
 .airport-results small{font-size:11px;color:#7690a1;font-weight:500}
 .flight-results{margin-top:16px}
 .flight-results-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;color:#173a55}
@@ -60,7 +60,7 @@
 .esim-card strong{font-size:13px;color:#173a55}
 .esim-card small{font-size:11px;color:#7690a1}
 .esim-card p{margin:0;font-size:12px;color:#557088;line-height:1.5}
-.esim-card ul{margin:0;padding-left:18px;font-size:12px;color:#36536a;display:grid;gap:2px}
+.esim-card ul{margin:0;padding-inline-start:18px;font-size:12px;color:#36536a;display:grid;gap:2px}
 .esim-card a{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800}
 .booking-note{display:block;margin-top:14px;font-size:11px;color:#9ab0bd}
 .spin{animation:spin 1s linear infinite}
@@ -79,8 +79,8 @@
 .traveller-group header small{font-size:11px;color:#7690a1}
 .traveller-group header a{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800}
 .avatars{display:flex}
-.avatars img,.avatars span{width:30px;height:30px;border-radius:50%;border:2px solid #fff;margin-left:-8px;object-fit:cover;background:#dcf8f7;color:#079aa3;display:grid;place-items:center;font-size:10px;font-weight:800}
-.avatars>:first-child{margin-left:0}
+.avatars img,.avatars span{width:30px;height:30px;border-radius:50%;border:2px solid #fff;margin-inline-start:-8px;object-fit:cover;background:#dcf8f7;color:#079aa3;display:grid;place-items:center;font-size:10px;font-weight:800}
+.avatars>:first-child{margin-inline-start:0}
 .offer-list.compact .offer-card{padding:9px 12px}
 .offer-list.compact .offer-price b{font-size:17px}
 .home-airport-prompt{display:grid;grid-template-columns:auto 1fr minmax(220px,320px);gap:10px;align-items:center;padding:10px 12px;border-radius:10px;background:#effbfb;border:1px solid #bfeaec;color:#21506a;font-size:12.5px}
@@ -99,3 +99,68 @@
 
 .swap-route{display:inline-flex;align-items:center;gap:6px;margin-top:8px;background:none;padding:0;font-weight:700}
 .flight-form.standalone-flight-form{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.standalone-flight-form .airport-picker{grid-column:span 2;min-width:0}@media(max-width:560px){.standalone-flight-form .airport-picker{grid-column:1/-1}}
+/* Extra offer details: selling agency, airport names, total flight time. */
+.offer-airline .offer-agency{color:#5d7a8c}.offer-leg .offer-airports{color:#5d7a8c;overflow-wrap:anywhere}.offer-total{font-size:11px;color:#7690a1;padding-inline-start:4px}
+/* eSIM plan logo, price per GB and the details line (networks, calls/SMS, top-ups, activation, notes). */
+.esim-plan .plan-name{display:flex;gap:8px;align-items:center}.esim-plan .plan-name img{border-radius:6px;object-fit:contain;background:#f4f8f9;flex:none}.esim-plan .plan-name>span{display:grid;gap:1px;min-width:0}.esim-plan .plan-details{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 14px;margin:0;padding:0;list-style:none;font-size:11px;color:#5d7a8c}.esim-plan .plan-details li{padding-inline-start:10px;position:relative}.esim-plan .plan-details li:before{content:'';position:absolute;inset-inline-start:0;top:.55em;width:4px;height:4px;border-radius:50%;background:#9fc3cc}
+/* Richer flight cards (arrival, aircraft, layovers, baggage, deal). Logical properties for RTL. */
+.offer-airline .offer-operated{color:#5d7a8c}
+.offer-leg .day-shift{font-size:9px;font-weight:800;color:#c2410c;margin-inline-start:2px}
+.offer-leg .offer-warning{display:inline-flex;align-items:center;gap:4px;color:#b45309;font-weight:600}
+.offer-price .badge.deal{background:#16a34a}
+.offer-price .offer-bag{display:inline-flex;align-items:center;gap:4px;color:#7690a1}
+.offer-price .offer-bag.included{color:#15803d;font-weight:600}
+/* Price calendar (cheapest one-way fare per day). Logical properties for RTL. */
+.price-calendar{border:1px solid #e3edf0;border-radius:12px;padding:10px 12px;margin-block:12px;max-inline-size:460px}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-block-end:8px}
+.cal-head strong{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:#173a55;text-transform:capitalize}
+.cal-nav{display:inline-grid;place-items:center;inline-size:30px;block-size:30px;border:1px solid #e3edf0;border-radius:8px;background:#fff;color:#173a55;cursor:pointer}
+.cal-nav:disabled{opacity:.35;cursor:default}
+[dir=rtl] .cal-nav svg{transform:scaleX(-1)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal-weekday{text-align:center;font-size:11px;font-weight:700;color:#7690a1;padding-block:2px}
+.cal-day{display:grid;justify-items:center;gap:1px;padding:5px 2px;border:1px solid #e3edf0;border-radius:8px;background:#fff;cursor:pointer;min-inline-size:0;font:inherit}
+.cal-day:hover:not(:disabled){border-color:#0cb8c0}
+.cal-date{font-size:12px;font-weight:700;color:#173a55}
+.cal-price{font-size:11px;color:#355d74;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-inline-size:100%}
+.cal-day.empty{background:#f6f8f9}.cal-day.empty .cal-price,.cal-day.empty .cal-date{color:#a9b9c3}
+.cal-day.cheapest{background:#e9f8ee;border-color:#16a34a}.cal-day.cheapest .cal-price{color:#15803d;font-weight:800}
+.cal-day.selected{outline:2px solid #0cb8c0;outline-offset:-1px}
+.cal-day:disabled{background:transparent;border-color:transparent;cursor:default}.cal-day:disabled .cal-date{color:#c6d3da}
+.cal-note{display:block;margin-block-start:8px;font-size:11px;color:#7690a1}
+.cal-note .cal-key{display:inline-block;padding:0 6px;border-radius:999px;background:#e9f8ee;color:#15803d;font-weight:700;margin-inline:2px}
+@media(max-width:480px){.price-calendar{padding:8px}.cal-grid{gap:3px}.cal-day{padding:4px 1px}.cal-price{font-size:10px}}
+/* "Where can I go?" ideas: horizontal cards. Logical properties for RTL. */
+.inspire-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.inspire-head h2{display:flex;align-items:center;gap:8px;margin:0}
+.origin-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid #cfe3e8;border-radius:999px;background:#f4fbfc;color:#173a55;font-weight:700;font-size:13px;padding:6px 12px;cursor:pointer}
+.inspire-origin{margin-block:10px;max-inline-size:360px}
+.inspire-tabs{display:flex;gap:6px;margin-block:12px 8px;overflow-x:auto}
+.inspire-tabs button,.budget-chips button{border:1px solid #e3edf0;border-radius:999px;background:#fff;color:#355d74;font-weight:700;font-size:13px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.inspire-tabs button.active,.budget-chips button.active{background:#0cb8c0;border-color:#0cb8c0;color:#fff}
+.budget-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-block-end:10px}
+.budget-chips input{inline-size:90px;border:1px solid #e3edf0;border-radius:999px;padding:6px 10px;font:inherit;font-size:13px}
+.inspire-cards{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(180px,200px);gap:10px;overflow-x:auto;padding-block-end:6px;scroll-snap-type:inline mandatory}
+.inspire-card{display:grid;align-content:start;gap:4px;border:1px solid #e3edf0;border-radius:12px;overflow:hidden;background:#fff;scroll-snap-align:start}
+.inspire-card.deal{border-color:#f59e0b}
+.inspire-pick{display:grid;text-align:start;border:0;background:none;padding:0;cursor:pointer;font:inherit;color:inherit}
+.inspire-pick:disabled{cursor:default}
+.inspire-photo{position:relative;display:grid;place-items:center;block-size:96px;background:#eef6f8;color:#7690a1}
+.inspire-photo img{inline-size:100%;block-size:100%;object-fit:cover}
+.inspire-photo .badge.deal{position:absolute;inset-block-start:6px;inset-inline-start:6px;display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:800;color:#fff;background:#d97706;border-radius:999px;padding:2px 8px}
+.inspire-body{display:grid;gap:2px;padding:8px 10px 0}
+.inspire-body strong{font-size:14px;color:#173a55}
+.inspire-body b{font-size:15px;color:#0b7f87}
+.inspire-body small{font-size:11px;color:#7690a1}
+.inspire-meta{display:inline-flex;align-items:center;gap:5px}
+.inspire-meta img{border-radius:4px}
+.inspire-title{color:#b45309!important;font-weight:600}
+.inspire-out{font-size:11px;padding:0 10px 8px;justify-self:start}
+/* "Get the Aviasales app" banner (dismissible) */
+.app-banner{display:flex;align-items:center;gap:14px;margin:18px 0 6px;padding:14px 16px;padding-inline-end:40px;position:relative;background:#f2fafb;border:1px solid #d6ecef;border-radius:12px}
+.app-banner-icon{flex:none;color:#0d6570}
+.app-banner-text{display:grid;gap:3px;flex:1;min-width:0}.app-banner-text strong{color:#173a55;font-size:14px}.app-banner-text small{color:#557088;font-size:12px}
+.app-banner-actions{display:flex;flex-wrap:wrap;gap:8px}.app-banner-actions a{display:inline-flex;align-items:center;gap:5px;text-decoration:none;white-space:nowrap}
+.app-banner-close{position:absolute;top:8px;inset-inline-end:8px;width:28px;height:28px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:#557088;cursor:pointer}
+.app-banner-close:hover,.app-banner-close:focus-visible{background:#e0edf0;color:#173a55}
+@media(max-width:600px){.app-banner{flex-wrap:wrap}.app-banner-actions{width:100%}.app-banner-actions a{flex:1;justify-content:center}}

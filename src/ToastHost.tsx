@@ -14,7 +14,10 @@ export function ToastHost() {
   const [toasts, setToasts] = useState<Toast[]>([]);
   useEffect(() => {
     const receive = (event: Event) => { const detail = (event as CustomEvent<Pick<Toast, 'message' | 'kind'>>).detail; if (!detail?.message) return; const toast = { id: Date.now() + Math.random(), ...detail }; setToasts((current) => [...current.slice(-3), toast]); window.setTimeout(() => setToasts((current) => current.filter((item) => item.id !== toast.id)), 4500); };
-    window.addEventListener(EVENT, receive); return () => window.removeEventListener(EVENT, receive);
+    window.addEventListener(EVENT, receive);
+    // A message left before a reload (e.g. "Your account was deleted.").
+    try { const flash = sessionStorage.getItem('gocity_flash'); if (flash) { sessionStorage.removeItem('gocity_flash'); showToast(flash, 'success'); } } catch { /* storage unavailable */ }
+    return () => window.removeEventListener(EVENT, receive);
   }, []);
   const icon = (kind: ToastKind) => kind === 'success' ? <CheckCircle2 size={18}/> : kind === 'error' ? <TriangleAlert size={18}/> : <Info size={18}/>;
   return <div className="toast-host" aria-live="polite">{toasts.map((toast) => <div className={`toast ${toast.kind}`} key={toast.id}>{icon(toast.kind)}<span>{toast.message}</span><button aria-label="Dismiss notification" onClick={() => setToasts((current) => current.filter((item) => item.id !== toast.id))}><X size={16}/></button></div>)}</div>;

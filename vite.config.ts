@@ -20,5 +20,5 @@ self.addEventListener('notificationclick', (event) => { event.notification.close
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_');
   const firebaseConfig = { apiKey: env.VITE_FIREBASE_API_KEY, authDomain: env.VITE_FIREBASE_AUTH_DOMAIN, projectId: env.VITE_FIREBASE_PROJECT_ID, messagingSenderId: env.VITE_FIREBASE_MESSAGING_SENDER_ID, appId: env.VITE_FIREBASE_APP_ID };
-  return { plugins: [react(), firebaseWorker(firebaseConfig)], server: { port: 5173 } };
+  return { plugins: [react(), firebaseWorker(firebaseConfig)], server: { port: 5175 } };
 });

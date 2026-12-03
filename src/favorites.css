@@ -13,9 +13,9 @@
 
 /* Cards with a heart in the corner */
 .card-with-fav{position:relative}
-.card-with-fav>.fav-wrap{position:absolute;top:12px;right:12px;z-index:2}
+.card-with-fav>.fav-wrap{position:absolute;top:12px;inset-inline-end:12px;z-index:2}
 .hotel-photo{position:relative}
-.hotel-photo>.fav-wrap{position:absolute;top:8px;right:8px}
+.hotel-photo>.fav-wrap{position:absolute;top:8px;inset-inline-end:8px}
 
 /* Favorites page */
 .favorites-page{max-width:1080px}
@@ -27,13 +27,13 @@
 .fav-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .fav-card{background:#fff;border:1px solid #e0edf0;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
 .fav-image{height:140px;background:#e6f6f7 center/cover;display:grid;place-items:center;color:#5fb9bf;position:relative}
-.fav-type{position:absolute;left:10px;top:10px;display:flex;align-items:center;gap:4px;background:#fff;color:#087f88;border-radius:999px;padding:4px 9px;font-size:10px;font-weight:800;box-shadow:0 2px 8px #0d65701f}
+.fav-type{position:absolute;inset-inline-start:10px;top:10px;display:flex;align-items:center;gap:4px;background:#fff;color:#087f88;border-radius:999px;padding:4px 9px;font-size:10px;font-weight:800;box-shadow:0 2px 8px #0d65701f}
 .fav-body{padding:13px 14px 14px;display:flex;flex-direction:column;gap:5px;flex:1}
 .fav-body h3{margin:0;font-size:15px;color:#173a55;letter-spacing:-.2px}
 .fav-body small{font-size:11px;color:#7690a1;line-height:1.5}
 .fav-actions{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px}
 .fav-actions a{display:flex;align-items:center;gap:4px;font-weight:800;color:#08a8b1}
-.fav-actions button{display:flex;align-items:center;gap:4px;border:0;background:transparent;color:#9a6a7c;font-size:11px;font-weight:700;cursor:pointer;padding:4px 0;margin-left:auto}
+.fav-actions button{display:flex;align-items:center;gap:4px;border:0;background:transparent;color:#9a6a7c;font-size:11px;font-weight:700;cursor:pointer;padding:4px 0;margin-inline-start:auto}
 .fav-actions button:hover{color:#d0306a}
 .fav-card.unavailable{background:#f8fbfb}
 .fav-card.unavailable .fav-image{background:#eef2f3;color:#a9b9c2}
@@ -44,7 +44,7 @@
 
 /* Experience detail placements */
 .save-experience-fav{display:flex;width:100%;margin:0 0 9px}
-.fav-end{margin-left:auto;align-self:center}
+.fav-end{margin-inline-start:auto;align-self:center}
 .fav-on-dark{vertical-align:middle;margin:0 2px 0 4px}
 .fav-on-dark .fav-button{color:#ffffffcc}
 .fav-on-dark .fav-button.on{color:#ff9fc0}

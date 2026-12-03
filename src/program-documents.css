@@ -1,0 +1,36 @@
+.program-documents{border:1px solid #e1eef0;border-radius:16px;background:#fff;padding:18px;box-shadow:0 6px 20px #175b7210}
+.program-documents header h2{margin:2px 0 12px;font-size:17px;color:#163a52}.program-documents .eyebrow{margin:0}
+.doc-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.doc-list li{display:flex;align-items:center;gap:12px;border:1px solid #e8f1f3;border-radius:12px;padding:10px 12px;background:#fbfdfd}
+.doc-list li.locked{opacity:.75;background:#f6f8f9}
+.doc-list li.dragging{opacity:.5;border-style:dashed}
+.doc-icon{flex:none;width:40px;height:44px;border-radius:9px;display:grid;place-items:center;align-content:center;gap:1px;background:#e8f2fb;color:#2f6fb0}
+.doc-icon small{font-size:8px;font-weight:900;letter-spacing:.3px}
+.doc-icon.text{background:#fdecec;color:#c0392b}.doc-icon.sheet{background:#e6f6ec;color:#1f8a4c}.doc-icon.slides{background:#fff1e3;color:#c8631a}.doc-icon.image{background:#efeafd;color:#6b4fc8}
+.doc-main{flex:1;min-width:0;display:grid;gap:2px}
+.doc-main b{font-size:13px;color:#163a52;overflow-wrap:anywhere}.doc-main p{margin:0;font-size:12px;color:#54778b}
+.doc-main small{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;color:#859ba9}
+.doc-chip{display:inline-flex;align-items:center;gap:3px;border-radius:99px;background:#eef6f7;color:#4c6b80;padding:2px 7px;font-weight:700}
+.doc-chip.public{background:#e6f6ec;color:#1f8a4c}
+.doc-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.doc-actions .secondary{display:inline-flex;align-items:center;gap:5px}
+.doc-locked{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:#859ba9;white-space:nowrap}
+.doc-hint{display:flex;align-items:center;gap:6px;margin:12px 0 0;font-size:12px;color:#54778b;background:#f3f7f9;border-radius:10px;padding:9px 11px}
+.doc-empty{margin:4px 0}
+.doc-manager{display:grid;gap:12px}
+.doc-upload-options{display:flex;flex-wrap:wrap;gap:12px}.doc-upload-options label{display:grid;gap:4px;font-size:11px;font-weight:800;color:#627f91}.doc-upload-options input,.doc-upload-options select{font-size:12px}
+.doc-dropzone{border:2px dashed #cfe5e8;border-radius:14px;padding:20px;display:grid;justify-items:center;gap:4px;text-align:center;color:#4c6b80;cursor:pointer;background:#f7fbfc}
+.doc-dropzone.over,.doc-dropzone:hover{border-color:#0cb8c0;background:#eefafb}.doc-dropzone svg{color:#0cb8c0}.doc-dropzone small{color:#859ba9;font-size:11px}
+.doc-uploads{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.doc-uploads li{display:flex;align-items:center;gap:10px;font-size:12px;color:#315773}.doc-uploads li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.doc-uploads progress{width:140px}.doc-uploads li.failed small{color:#b03a4e}.doc-uploads button{border:0;background:none;color:#4c6b80;cursor:pointer;font-size:11px;text-decoration:underline}
+.doc-list.editable li{background:#fff}
+.doc-grip{color:#b4c6cf;cursor:grab;display:grid}
+.doc-title-input{border:1px solid transparent;border-radius:7px;padding:3px 6px;font:inherit;font-size:13px;font-weight:800;color:#163a52;background:transparent;width:100%}
+.doc-title-input:hover,.doc-title-input:focus{border-color:#d9e9ec;background:#fff}
+.doc-category-input{border:1px solid #e1eef0;border-radius:99px;padding:2px 8px;font-size:11px;width:130px;background:#fff}
+.doc-actions>button{border:1px solid #d9e9ec;background:#fff;color:#4c6b80;border-radius:8px;height:30px;min-width:30px;padding:0 7px;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:800;cursor:pointer}
+.doc-actions>button:disabled{opacity:.4;cursor:default}.doc-actions>button.danger:hover{color:#b03a4e;border-color:#f3c3cc;background:#fdecef}
+.doc-visibility.public{color:#1f8a4c;border-color:#bfe6cd}
+.studio-documents{margin-top:10px;border-top:1px solid #edf3f4;padding-top:8px}.studio-documents>button{display:flex;align-items:center;gap:6px;background:none;border:0;padding:4px 0;font-size:12px;font-weight:800;color:#315773;cursor:pointer}.studio-documents .doc-manager{margin-top:8px}
+@media(max-width:620px){.doc-list li{flex-wrap:wrap}.doc-actions{width:100%;justify-content:flex-start}.doc-category-input{width:110px}}

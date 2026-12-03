@@ -38,8 +38,8 @@
   border-bottom: 1px solid #dfedf0;
 }
 
-.profile-stats div { padding: 15px; text-align: center; border-right: 1px solid #dfedf0; }
-.profile-stats div:last-child { border-right: 0; }
+.profile-stats div { padding: 15px; text-align: center; border-inline-end: 1px solid #dfedf0; }
+.profile-stats div:last-child { border-inline-end: 0; }
 .profile-stats b { display: block; color: #174967; font-size: 17px; }
 .profile-stats small { color: #91a5b3; font-size: 10px; font-weight: 800; text-transform: uppercase; }
 .profile-about, .profile-interests { grid-column: 1 / -1; }

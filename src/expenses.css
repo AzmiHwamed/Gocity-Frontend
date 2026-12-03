@@ -1,6 +1,6 @@
 .expenses .budget-grid small+small{font-size:11px}.expenses strong.over{color:#b32d2e}
 .expense-breakdown{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-bottom:26px}.expense-breakdown>div{background:#fff;border:1px solid #e3edf0;border-radius:10px;padding:17px}.expense-breakdown h3,.expense-head h3{font-size:13px;color:#244763;margin:0 0 12px}
-.bar-row{display:grid;grid-template-columns:110px 1fr 90px;gap:10px;align-items:center;font-size:12px;color:#56738a;margin-bottom:8px}.bar{background:#edf5f6;border-radius:6px;height:9px;overflow:hidden}.bar i{display:block;height:100%;background:#0cb8c0;border-radius:6px}.bar-row b{text-align:right;color:#214460}
+.bar-row{display:grid;grid-template-columns:110px 1fr 90px;gap:10px;align-items:center;font-size:12px;color:#56738a;margin-bottom:8px}.bar{background:#edf5f6;border-radius:6px;height:9px;overflow:hidden}.bar i{display:block;height:100%;background:#0cb8c0;border-radius:6px}.bar-row b{text-align:end;color:#214460}
 .payer{display:flex;justify-content:space-between;font-size:12px;color:#5c788d;padding:7px 0;border-bottom:1px solid #edf3f4}.payer:last-child{border:0}.payer b{color:#214460}
 .expense-head{margin-bottom:12px!important;align-items:center!important}.expense-head .primary{width:auto;margin:0}
 .expense-form{display:grid;grid-template-columns:2fr 1fr 1.1fr 1.1fr 1.2fr .6fr auto auto;gap:8px;background:#effbfc;border:1px solid #d4eff1;border-radius:11px;padding:12px;margin-bottom:9px}.expense-form input,.expense-form select{border:1px solid #dbe9ed;border-radius:8px;padding:9px;min-width:0;background:#fff;font-size:12px}.expense-form .primary{margin:0;width:auto}.icon-button{background:#f0f7f8;color:#638096;border-radius:7px;padding:8px;display:grid;place-items:center}
@@ -9,3 +9,12 @@
 @media(max-width:850px){.expense-breakdown{grid-template-columns:1fr}.expense-form{grid-template-columns:1fr 1fr}.expense{grid-template-columns:1fr auto}.expense .cat{justify-self:start}}
 
 .trip-currency{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;font-weight:700;color:#50708a;margin-top:10px}.trip-currency select{border:1px solid #dbe6ec;border-radius:8px;padding:6px 8px;background:#fff}.trip-currency small{font-weight:500;color:#8aa0b2}.other-currencies{background:#fff8e8;border-radius:8px;padding:8px 10px}
+
+/* Scanned receipts from SmartTravel */
+.expense-head-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.expense-head-actions .scan-receipt { text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.scan-receipt-off { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+.expense-notice { display: flex; align-items: center; gap: 6px; padding: 10px 12px; border-radius: 10px; background: rgba(34, 197, 94, .12); color: #15803d; font-weight: 600; }
+.expense-origin { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; padding: 2px 8px; border-radius: 999px; background: rgba(59, 130, 246, .12); color: #1d4ed8; font-size: 11px; font-weight: 600; width: fit-content; }
+
+.currency-controls{display:flex;flex-wrap:wrap;gap:6px 22px}.converted-amount{display:grid;justify-items:end;gap:2px}.converted-amount small{font-weight:500;color:#8aa0b2;font-size:11px}

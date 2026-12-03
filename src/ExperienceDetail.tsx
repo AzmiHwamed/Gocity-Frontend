@@ -38,7 +38,7 @@ export function Experience({ user, embedded = false, fallback }: { user: User | 
   const hotelFavs = useFavoriteIds('hotel', [trip?.hotelPlaceId], favorites);
   const placeFavs = useFavoriteIds('place', [trip?.cityPlaceId], favorites);
 
-  const openImport = async () => { if (!user) return; setError(''); try { const result = await api.myTrips(); setTargetTrips(Array.isArray(result) ? result : result.items); } catch (e) { setError(apiError(e, 'Unable to load your trips.')); } };
+  const openImport = async () => { if (!user) return; setError(''); try { setTargetTrips(await api.myTrips()); } catch (e) { setError(apiError(e, 'Unable to load your trips.')); } };
   const chooseTarget = async () => { const targetId = Number(targetTripId); if (!targetId) return; setCopying(true); try { const preview = await api.previewTripImport(id, targetId); const fixes = Object.fromEntries(preview.conflicts.map((activity) => [activity.id, { dayNumber: activity.dayNumber, startTime: activity.startTime.slice(0, 5), endTime: activity.endTime.slice(0, 5) }])); setTimeFixes(fixes); setConflicts(preview.conflicts); if (!preview.conflicts.length) await importActivities(targetId, {}); } catch (e) { setError(apiError(e, 'Unable to check this itinerary.')); } finally { setCopying(false); } };
   const importActivities = async (targetId = Number(targetTripId), fixes = timeFixes) => { setCopying(true); try { await api.importTripActivities(id, targetId, Object.entries(fixes).map(([sourceActivityId, timing]) => ({ sourceActivityId: Number(sourceActivityId), ...timing }))); setCopyId(targetId); setTargetTrips(null); setConflicts([]); } catch (e) { setError(apiError(e, 'The itinerary was not added. Check the selected times and try again.')); } finally { setCopying(false); } };
 

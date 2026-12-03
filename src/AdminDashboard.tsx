@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { BarChart3, Building2, Check, Compass, ExternalLink, Eye, EyeOff, LayoutDashboard, Loader2, LogOut, Pencil, Plus, Search, ShieldCheck, Smartphone, Sparkles, Tags, Trash2, UserPlus, Users, X } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
-import { api, apiError, assetUrl, clearSession } from './api';
+import { api, apiError, assetUrl, signOutEverywhere } from './api';
 import type { AdminEsimPlan, AdminOverview, Interest, OrganizationProgram, Paged, Trip, User } from './types';
 import './admin-dashboard.css';
 import { InlineLoader, ListSkeleton, StatSkeletons } from './Loading';
@@ -35,12 +35,12 @@ function Analytics() {
   useEffect(() => { api.adminOverview().then(setOverview).catch((e) => setError(apiError(e, 'Could not load administration data.'))); api.adminPrograms().then(setPrograms).catch(() => setPrograms([])); }, []);
   if (error) return <p className="error">{error}</p>;
   if (!overview) return <StatSkeletons count={4}/>;
-  const published = programs?.filter((p) => p.isPublished).length ?? 0; const uses = programs?.reduce((s, p) => s + p.useCount, 0) ?? 0;
+  const published = programs?.filter((p) => p.isPublished).length ?? 0; const participants = programs?.reduce((s, p) => s + (p.participantCount ?? 0), 0) ?? 0;
   const cards = [
     { label: 'Users', value: overview.users, note: `${overview.newUsers30d ?? 0} new in 30 days`, icon: Users, to: '/admin/users' },
     { label: 'Agencies', value: overview.agencies, note: 'organization accounts', icon: Building2, to: '/admin/users' },
     { label: 'Trips', value: overview.trips, note: `${overview.newTrips30d ?? 0} new in 30 days`, icon: Compass, to: '/admin/trips' },
-    { label: 'Programs', value: programs?.length ?? '…', note: `${published} published · ${uses} uses`, icon: Sparkles, to: '/admin/programs' },
+    { label: 'Programs', value: programs?.length ?? '…', note: `${published} published · ${participants} participants`, icon: Sparkles, to: '/admin/programs' },
   ];
   const roles = [['Travellers', overview.travellers], ['Agencies', overview.agencies], ['Admins', overview.admins]] as const;
   const visibility = [['Public', overview.publicTrips], ['Link only', overview.linkTrips ?? 0], ['Private', Math.max(0, overview.trips - overview.publicTrips - (overview.linkTrips ?? 0))]] as const;
@@ -49,7 +49,7 @@ function Analytics() {
     <div className="admin-metrics">{cards.map(({ label, value, note, icon: Icon, to }) => <Link to={to} key={label}><article><span><Icon size={19}/></span><small>{label}</small><strong>{value}</strong><p>{note}</p></article></Link>)}</div>
     <div className="admin-panels"><section className="admin-panel"><h3>Accounts by role</h3>{bar(roles, overview.users)}{(overview.disabledUsers ?? 0) > 0 && <p className="muted">{overview.disabledUsers} account{overview.disabledUsers === 1 ? ' is' : 's are'} disabled.</p>}</section>
       <section className="admin-panel"><h3>Trips by visibility</h3>{bar(visibility, overview.trips)}<p className="muted">{overview.publicTrips} of {overview.trips} trips are discoverable to signed-in travellers.</p></section>
-      <section className="admin-panel"><h3>Most used programs</h3>{programs === null ? <ListSkeleton rows={3} avatar={false} label="Loading programs"/> : programs.length ? <ol className="admin-rank">{[...programs].sort((a, b) => b.useCount - a.useCount).slice(0, 5).map((p) => <li key={p.id}><Link to={`/programs/${p.id}`}>{p.title}</Link><small>{p.useCount} use{p.useCount === 1 ? '' : 's'}</small></li>)}</ol> : <p className="muted">No programs yet.</p>}</section></div>
+      <section className="admin-panel"><h3>Most joined programs</h3>{programs === null ? <ListSkeleton rows={3} avatar={false} label="Loading programs"/> : programs.length ? <ol className="admin-rank">{[...programs].sort((a, b) => (b.participantCount ?? 0) - (a.participantCount ?? 0)).slice(0, 5).map((p) => <li key={p.id}><Link to={`/programs/${p.id}`}>{p.title}</Link><small>{p.participantCount ?? 0} participant{p.participantCount === 1 ? '' : 's'}</small></li>)}</ol> : <p className="muted">No programs yet.</p>}</section></div>
   </>;
 }
 
@@ -123,12 +123,12 @@ function ProgramsView() {
   return <>
     <Toolbar><SearchBox value={query} onChange={setQuery} placeholder="Search programs, places or agencies"/><Tabs value={status} onChange={setStatus} options={[['', 'All'], ['published', 'Published'], ['draft', 'Drafts']]}/></Toolbar>
     {error && <p className="error">{error}</p>}
-    <div className="admin-table programs"><div className="admin-table-head"><span>Program</span><span>Agency</span><span>Status</span><span>Uses</span><span/></div>
+    <div className="admin-table programs"><div className="admin-table-head"><span>Program</span><span>Agency</span><span>Status</span><span>Participants</span><span/></div>
       {!programs ? <ListSkeleton rows={6} label="Loading programs"/> : shown.map((p) => <article key={p.id}>
-        <div className="admin-person">{p.images?.[0] ? <img src={assetUrl(p.images[0].url)} alt=""/> : <span><Sparkles size={15}/></span>}<div><b>{p.title}</b><small>{p.programType === 'trip' ? 'Itinerary' : 'Activity'} · {p.destination || 'Flexible'} · {p.durationDays} day{p.durationDays === 1 ? '' : 's'}</small></div></div>
+        <div className="admin-person">{p.images?.[0] ? <img src={assetUrl(p.images[0].url)} alt=""/> : <span><Sparkles size={15}/></span>}<div><b>{p.title}</b><small>{p.programType === 'trip' ? 'Full program' : 'Activity'} · {p.destination || 'Flexible'} · {p.durationDays} day{p.durationDays === 1 ? '' : 's'}</small></div></div>
         <span>{p.organization?.organizationName || p.organization?.firstName || '—'}</span>
         <span className={p.isPublished ? 'admin-status live' : 'admin-status'}>{p.isPublished ? 'Published' : 'Draft'}</span>
-        <span>{p.useCount}</span>
+        <span>{p.participantCount ?? 0}</span>
         <span className="admin-row-actions"><Link to={`/programs/${p.id}`} title="View"><ExternalLink size={14}/></Link><button onClick={() => toggle(p)} disabled={busy === p.id} title={p.isPublished ? 'Unpublish' : 'Publish'}>{p.isPublished ? <EyeOff size={14}/> : <Eye size={14}/>}</button><button className="danger" onClick={() => remove(p)} disabled={busy === p.id} aria-label="Delete program"><Trash2 size={14}/></button></span>
       </article>)}
       {programs && !shown.length && <p className="muted">No programs match.</p>}</div>
@@ -192,7 +192,7 @@ export function AdminDashboard() {
   const user = me();
   return <main className="admin-dashboard"><aside className="admin-sidebar"><Link className="admin-brand" to="/admin"><b>Go</b>City <span>Admin</span></Link><p>WORKSPACE</p>
       {VIEWS.map(({ view, path, label, icon: Icon }) => <Link key={view} className={current.view === view ? 'active' : ''} to={path}><Icon size={17}/> {label}</Link>)}
-      <div className="admin-sidebar-bottom"><Link to="/trips"><Compass size={16}/> Open the app</Link><button onClick={() => { clearSession(); window.location.assign('/login'); }}><LogOut size={16}/> Sign out</button></div></aside>
+      <div className="admin-sidebar-bottom"><Link to="/trips"><Compass size={16}/> Open the app</Link><button onClick={() => { void signOutEverywhere().finally(() => window.location.assign('/login')); }}><LogOut size={16}/> Sign out</button></div></aside>
     <section className="admin-content"><header><div><p className="eyebrow">PLATFORM ADMINISTRATION</p><h1>{current.view === 'analytics' ? 'Analytics' : current.label}</h1></div><span className="admin-profile"><ShieldCheck size={16}/> {user ? `${user.firstName} ${user.lastName}` : 'Administrator'}</span></header>
       {current.view === 'analytics' && <Analytics/>}{current.view === 'users' && <UsersView/>}{current.view === 'trips' && <TripsView/>}{current.view === 'programs' && <ProgramsView/>}{current.view === 'esims' && <EsimsView/>}{current.view === 'interests' && <InterestsView/>}
       <p className="muted admin-foot"><BarChart3 size={13}/> Changes here apply immediately for everyone.</p>

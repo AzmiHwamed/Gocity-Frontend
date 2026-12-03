@@ -20,10 +20,10 @@
 .place-facts a{color:#08a8b1;font-weight:700}
 .place-facts details{margin-top:3px}
 .place-facts summary{cursor:pointer;color:#08a8b1;font-weight:700;font-size:11px}
-.place-facts details ul{margin:4px 0 0;padding-left:16px;color:#557088;font-size:11px;display:grid;gap:1px}
+.place-facts details ul{margin:4px 0 0;padding-inline-start:16px;color:#557088;font-size:11px;display:grid;gap:1px}
 .place-amenities{display:flex;flex-wrap:wrap;gap:5px}
 .place-amenities span{font-size:10.5px;font-weight:700;color:#087f88;background:#e6f8f8;border-radius:999px;padding:2px 8px}
-.place-review{margin:0;padding:8px 10px;border-left:3px solid #d9e9ec;background:#fff;font-size:12px;color:#36536a;line-height:1.5;border-radius:0 8px 8px 0}
+.place-review{margin:0;padding:8px 10px;border-inline-start:3px solid #d9e9ec;background:#fff;font-size:12px;color:#36536a;line-height:1.5;border-radius:0 8px 8px 0}
 .place-review footer{margin-top:4px;font-size:10.5px;color:#7690a1;display:flex;align-items:center;gap:3px}
 .place-review footer svg{color:#c58a10}
 .maps-link{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800}
